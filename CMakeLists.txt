@@ -12,6 +12,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JUCE)
 
+juce_add_binary_data(SonoraXAssets SOURCES
+    assets/SONORA_X_UI.jpg
+)
+
 juce_add_plugin(SonoraX
     COMPANY_NAME "Sonora Audio"
     IS_SYNTH TRUE
@@ -41,6 +45,7 @@ target_compile_definitions(SonoraX PUBLIC
 
 target_link_libraries(SonoraX
     PRIVATE
+        SonoraXAssets
         juce::juce_audio_utils
         juce::juce_audio_processors
         juce::juce_audio_formats
